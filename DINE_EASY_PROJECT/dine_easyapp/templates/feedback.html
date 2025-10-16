@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Feedback</title>
+    <link rel="stylesheet" href="{% static 'css/feedback1.css' %}">
+</head>
+<body>
+    <div class="feedback-container">
+        <h2>📝 We Value Your Feedback</h2>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn">Submit Feedback</button>
+        </form>
+    </div>
+</body>
+</html>
+

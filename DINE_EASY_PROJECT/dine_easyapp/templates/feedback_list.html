@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Feedbacks - Dine Easy</title>
+    <link rel="stylesheet" href="{% static 'css/feedback_lit.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-left">
+            <a href="{% url 'homepage' %}">
+          <img src="{% static 'images/dine_easy_logo.png' %}" alt="Dine Easy Logo" class="logo">
+            </a>
+        </div>
+        <div class="navbar-right">
+            <a href="{% url 'feedback' %}" class="btn">Add Feedback</a>
+        </div>
+    </nav>
+
+    <div class="feedback-list-container">
+        <h2>💬 Customer Feedbacks</h2>
+
+        {% if feedbacks %}
+            <div class="feedback-grid">
+                {% for feedback in feedbacks %}
+                <div class="feedback-card">
+                    <div class="feedback-header">
+                        <h3>{{ feedback.name|default:"Anonymous" }}</h3>
+                        <span class="rating">⭐ {{ feedback.rating }}/5</span>
+                    </div>
+                    <p class="feedback-comment">{{ feedback.comments }}</p>
+                    <p class="feedback-date">
+                        🕒 {{ feedback.date_submitted|date:"M d, Y H:i" }}
+                    </p>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="no-feedback">No feedbacks yet 😔</p>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Orders</title>
+  <link rel="stylesheet" href="{% static 'css/cart1.css' %}">
+</head>
+<body>
+  <h1>My Orders 📦</h1>
+  <div class="cart-container">
+    {% if orders %}
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Ordered On</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders %}
+          <tr>
+            <td>{{ order.food.name }}</td>
+            <td>{{ order.quantity }}</td>
+            <td>₹{{ order.total_price }}</td>
+            <td>{{ order.ordered_at|date:"M d, Y H:i" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>        
+      </table>
+      <div>
+        <a href="{% url 'orderbooking' %}" class="btn">⬅️ Go Back</a>
+      </div>
+    {% else %}
+      <div class="empty-cart">No orders found!</div>
+    {% endif %}
+  </div>
+</body>
+</html>

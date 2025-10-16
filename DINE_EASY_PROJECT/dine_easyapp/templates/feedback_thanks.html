@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You</title>
+    <link rel="stylesheet" href="{% static 'css/feedback_thanks.css' %}">
+</head>
+<body>
+    <div class="thank-you">
+        <div class="checkmark">
+            <div class="checkmark-circle">
+                <div class="checkmark-stem"></div>
+                <div class="checkmark-kick"></div>
+            </div>
+        </div>
+        <h2>Thank you for your feedback! 💖</h2>
+        <a href="{% url 'homepage' %}" class="btn">Go Home</a>
+    </div>
+</body>
+</html>

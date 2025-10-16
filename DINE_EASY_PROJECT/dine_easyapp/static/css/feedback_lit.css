@@ -1,0 +1,104 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fff9f9;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ff6b6b;
+    color: white;
+    padding: 15px 30px;
+    font-weight: bold;
+}
+
+.navbar .btn {
+    background-color: white;
+    color: #ff6b6b;
+    padding: 8px 15px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar .btn:hover {
+    background-color: #ffe2e2;
+}
+.logo {
+    height: 50px;
+    width: 50px;
+    margin-right: 10px;
+    border-radius: 50%; /* optional – makes it circular */
+    vertical-align: middle;
+}
+
+.feedback-list-container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.feedback-list-container h2 {
+    text-align: center;
+    color: #ff6b6b;
+    margin-bottom: 25px;
+}
+
+.feedback-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.feedback-card {
+    background-color: #fff7f7;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.feedback-card:hover {
+    transform: translateY(-5px);
+}
+
+.feedback-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.feedback-header h3 {
+    margin: 0;
+    color: #333;
+}
+
+.rating {
+    color: #ffb703;
+    font-weight: bold;
+}
+
+.feedback-comment {
+    color: #555;
+    margin: 10px 0;
+}
+
+.feedback-date {
+    font-size: 13px;
+    color: #888;
+}
+
+.no-feedback {
+    text-align: center;
+    color: #777;
+    font-size: 18px;
+    margin-top: 30px;
+}

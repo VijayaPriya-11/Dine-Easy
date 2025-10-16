@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="{% static 'css/cart1.css' %}">
+</head>
+<body>
+    <h1>Your Cart 🛒</h1>
+
+    <div class="cart-container">
+        {% if cart_items %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td>{{ item.food.name }}</td>
+                    <td>₹{{ item.food.price }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>₹{{ item.food.price|floatformat:2 }}</td>
+                    <td><a href="{% url 'cart_item_del_page' item.id %}" class="delete-link">🗑️</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="total">
+            Total Amount: <strong>₹{{ total }}</strong>
+        </div>
+
+        <div style="text-align:center; margin-top:20px;">
+            <form method="POST">
+                {% csrf_token %}
+                <button type="submit" name="confirm_order" class="btn confirm-btn">✅ Confirm Order</button>
+            </form>
+
+            <a href="{% url 'view_order' %}" class="btn view-btn">📦 View My Orders</a>
+        </div>
+
+        {% else %}
+        <div class="empty-cart">
+            🛍️ Your cart is empty! <br>
+            <a href="{% url 'order_view' 'Veg' %}" class="btn">Go to Menu</a>
+            <a href="{% url 'view_order'  %}" class="btn">View My order</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Popup Message -->
+   
+{% if messages %}
+<div id="popup" class="popup">
+    {% for message in messages %}
+        {{ message }}
+    {% endfor %}
+</div>
+<script>
+    // Auto-hide popup after 3 seconds
+    setTimeout(() => {
+        document.getElementById('popup').style.display = 'none';
+    }, 4000);
+</script>
+{% endif %}
+</body>
+</html>

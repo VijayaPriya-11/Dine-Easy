@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ category }} Items</title>
+    <link rel="stylesheet" href="{% static 'css/orderss.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-left">
+            <a href="{% url 'homepage' %}">
+                    <img src="{% static 'images/dine_easy_logo.png' %}" alt="Dine Easy Logo" class="logo">
+            </a>
+        </div>
+        <div class="navbar-right">
+            <a href="{% url 'roombooking'  %}">Room Booking🏤</a>
+            <a href="{% url 'tablebooking'  %}">Table Booking🗓️</a>
+            <a href="{% url 'orderbooking'  %}">Order Booking🍽️</a>
+            <a href="{% url 'cart_view'  %}">Cart🛒</a>
+            <!-- <a href="{% url 'feedback_list' %}">⭐⭐</a>
+            <a href="{% url 'login' %}">Logout🔚</a> -->
+        </div>
+    </nav>
+    <p>hello</p>
+    <div class="category">
+        <a href="{% url 'order_view' 'Veg' %}">Veg🥗</a>
+        <a href="{% url 'order_view' 'Non-Veg' %}">Non-Veg🍗</a>
+        <a href="{% url 'order_view' 'Starters' %}">Starters🍟</a>
+        <a href="{% url 'order_view' 'Beverages' %}">Beverages🍹</a>
+    </div>
+       
+    <div class="container">
+        {% if category %}
+        <h1>{{ category }} Items</h1>
+         {% if messages %}
+        <div id="toast-container">
+            {% for message in messages %}
+            <div class="toast-message {{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        <div class="grid">
+            {% for item in items %}
+            <div class="card" data-id="{{ item.id }}" data-price="{{ item.price }}">
+                <img src="{{ item.image.url }}" alt="{{ item.name }}">
+                <div class="card-body">
+                    <h3>{{ item.name }}</h3>
+                    <div class="price">₹{{ item.price }}</div>
+                    <div class="quantity">
+                        <form method="post" action="{% url 'add_to_cart' %}">
+                            {%csrf_token%}
+                             <label>Quantity</label>
+                        <input type="number" value="0" name="quantity" >
+                        <input type="hidden" name="item_id" value={{item.id}} >
+                        
+                        <button class="add-btn">Add</button>
+                        </form>
+                        
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {%endif%}
+    </div>
+
+<script>
+    // Auto remove the toast after 3 seconds
+    setTimeout(() => {
+        const toasts = document.querySelectorAll('.toast-message');
+        toasts.forEach(toast => toast.remove());
+    }, 3000);
+</script>
+
+
+
+</body>
+</html>
